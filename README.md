@@ -1,11 +1,26 @@
-<div align="center">
+# AMAROV007 — Digital Studio & Web Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+معرض أعمال احترافي لتصميم وتطوير مواقع الويب، المتاجر الإلكترونية، وتجارب ووردبريس بالألوان الأصلية (`#0D0D0D`، `#FFFFFF`، `#F6F6F4`، و **`#3DFF90`**).
 
-  <h1>Built with AI Studio</h2>
+## المزايا الرئيسية
+- تصميم سريع وسلس بالألوان الأصلية (`#0D0D0D`، `#FFFFFF`، `#F6F6F4`، و **`#3DFF90`**).
+- دعم كامل للغتين **العربية (RTL)** و **الإنجليزية (LTR)** مع إبقاء العناوين والمصطلحات التقنية بالإنجليزية.
+- تمرير أصلي فائق السلاسة مع انتقالات CSS خفيفة (`transform` و `opacity` فقط) دون مكتبات تمرير ثقيلة.
+- مشهد **Three.js 3D** تفاعلي (سحب للتدوير) يُحمّل بشكل كسول عند الاقتراب منه ويتوقف تلقائياً خارج الشاشة.
+- معاينات حية بمقياس حقيقي `1:1` داخل إطارات أجهزة (Desktop / 390px Mobile) مع أزرار Reload و Stop و Open، وبحد أقصى إطارين في نفس الوقت.
+- شريط تنقل عائم للجوال، معرض قابل للسحب مع مزامنة فورية للمؤشرات، ومخطط مراحل تفاعلي.
+- جاهز تماماً للرفع على **GitHub** والربط المباشر مع **Vercel**.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## التشغيل محلياً
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## النشر على Vercel عبر GitHub
+1. ارفع المشروع إلى مستودع جديد على GitHub (`git init`, `git add .`, `git commit -m "init"`, `git push`).
+2. سجّل الدخول إلى [Vercel](https://vercel.com) واضغط **Add New Project**.
+3. اختر المستودع من حسابك واضغط **Deploy**. (الإعدادات مضبوطة تلقائياً عبر `vercel.json`).
 
-</div>
+---
+طوّر بواسطة **AMAROV007** · [GitHub](https://github.com/Amarov007)
