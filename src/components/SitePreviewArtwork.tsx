@@ -103,7 +103,7 @@ export function SitePreviewArtwork({
                   rel="noopener noreferrer"
                   className="h-8 px-3 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] active:scale-95 text-[#0D0D0D] text-xs font-bold inline-flex items-center gap-1 transition-colors"
                 >
-                  <span>Open</span>
+                  <span>{lang === 'ar' ? 'فتح' : 'Open'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               )}

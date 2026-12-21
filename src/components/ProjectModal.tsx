@@ -78,7 +78,7 @@ export function ProjectModal({
                 }`}
               >
                 <Monitor className="w-4 h-4" />
-                <span>Desktop</span>
+                <span>{lang === 'ar' ? 'حاسوب' : 'Desktop'}</span>
               </button>
               <button
                 type="button"
@@ -114,7 +114,7 @@ export function ProjectModal({
               rel="noopener noreferrer"
               className="h-10 px-4 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] text-[#0D0D0D] font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap"
             >
-              <span>Open in new tab</span>
+              <span>{lang === 'ar' ? 'افتح بتبويب جديد' : 'Open in new tab'}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
 
@@ -140,7 +140,7 @@ export function ProjectModal({
               }`}
             >
               <Monitor className="w-4 h-4" />
-              <span>Desktop</span>
+              <span>{lang === 'ar' ? 'حاسوب' : 'Desktop'}</span>
             </button>
             <button
               type="button"

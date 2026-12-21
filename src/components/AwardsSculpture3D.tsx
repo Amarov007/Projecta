@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw } from 'lucide-react';
 import * as THREE from 'three';
 
 interface AwardsSculpture3DProps {
+  lang?: 'ar' | 'en';
   className?: string;
 }
 
@@ -11,7 +12,7 @@ interface SceneControls {
   setSpinning: (spinning: boolean) => void;
 }
 
-export function AwardsSculpture3D({ className = '' }: AwardsSculpture3DProps) {
+export function AwardsSculpture3D({ className = '', lang = 'ar' }: AwardsSculpture3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const controlsRef = useRef<SceneControls | null>(null);
   const [autoSpin, setAutoSpin] = useState(true);
@@ -74,7 +75,7 @@ export function AwardsSculpture3D({ className = '' }: AwardsSculpture3DProps) {
           className="h-9 px-3.5 rounded-full bg-white/[0.08] border border-white/15 hover:border-[#3DFF90] hover:text-[#3DFF90] text-white/85 text-sm font-mono-tech inline-flex items-center gap-1.5 active:scale-95 transition-colors cursor-pointer"
         >
           {autoSpin ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{autoSpin ? 'Pause Spin' : 'Auto Spin'}</span>
+          <span>{lang === 'ar' ? (autoSpin ? 'إيقاف الدوران' : 'دوران تلقائي') : autoSpin ? 'Pause Spin' : 'Auto Spin'}</span>
         </button>
 
         <button
@@ -83,7 +84,7 @@ export function AwardsSculpture3D({ className = '' }: AwardsSculpture3DProps) {
           className="h-9 px-3.5 rounded-full bg-white/[0.08] border border-white/15 hover:border-[#3DFF90] hover:text-[#3DFF90] text-white/85 text-sm font-mono-tech inline-flex items-center gap-1.5 active:scale-95 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          <span>Reset</span>
+          <span>{lang === 'ar' ? 'إعادة' : 'Reset'}</span>
         </button>
       </div>
     </div>

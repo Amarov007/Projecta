@@ -88,7 +88,7 @@ export function LiveDevicePreview({
             }`}
           >
             <Monitor className="w-4 h-4" />
-            <span>Desktop</span>
+            <span>{lang === 'ar' ? 'حاسوب' : 'Desktop'}</span>
           </button>
 
           <button
@@ -101,7 +101,7 @@ export function LiveDevicePreview({
             }`}
           >
             <Smartphone className="w-4 h-4" />
-            <span>Mobile</span>
+            <span>{lang === 'ar' ? 'هاتف' : 'Mobile'}</span>
           </button>
         </div>
 
@@ -113,7 +113,7 @@ export function LiveDevicePreview({
               className="h-9 px-3.5 rounded-full border border-[#3DFF90]/45 bg-[#3DFF90]/10 hover:bg-[#3DFF90] hover:text-[#0D0D0D] text-[#3DFF90] text-sm font-medium inline-flex items-center gap-1.5 active:scale-[0.96] transition-colors cursor-pointer whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Live</span>
+              <span>{lang === 'ar' ? 'مباشر' : 'Live'}</span>
             </button>
           )}
 
@@ -137,7 +137,7 @@ export function LiveDevicePreview({
                 className="h-9 px-3 rounded-full border border-white/20 hover:border-[#3DFF90] hover:text-[#3DFF90] text-sm text-white/80 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Square className="w-3 h-3" />
-                <span>Stop</span>
+                <span>{lang === 'ar' ? 'إيقاف' : 'Stop'}</span>
               </button>
             </>
           )}
@@ -145,7 +145,7 @@ export function LiveDevicePreview({
           {!project.embeddable && (
             <span className="h-9 px-3 rounded-full bg-white/[0.06] border border-white/12 text-sm font-mono-tech text-white/65 inline-flex items-center gap-1.5">
               <Eye className="w-3.5 h-3.5 text-[#3DFF90]" />
-              <span>Snapshot</span>
+              <span>{lang === 'ar' ? 'لقطة' : 'Snapshot'}</span>
             </span>
           )}
         </div>
@@ -188,7 +188,7 @@ export function LiveDevicePreview({
                     rel="noopener noreferrer"
                     className="h-9 px-4 rounded-full bg-[#3DFF90] text-[#0D0D0D] font-semibold text-sm inline-flex items-center gap-1.5"
                   >
-                    <span>Open Site</span>
+                    <span>{lang === 'ar' ? 'افتح الموقع' : 'Open Site'}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>

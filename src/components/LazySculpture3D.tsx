@@ -7,7 +7,7 @@ const AwardsSculpture3D = lazy(() =>
 /**
  * Defers downloading and initializing Three.js completely until the user scrolls near it.
  */
-export function LazySculpture3D() {
+export function LazySculpture3D({ lang }: { lang: 'ar' | 'en' }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
@@ -33,15 +33,15 @@ export function LazySculpture3D() {
         <Suspense
           fallback={
             <div className="w-full h-[320px] flex items-center justify-center text-sm font-mono-tech text-white/50">
-              Loading 3D...
+              {lang === 'ar' ? 'جاري التحميل...' : 'Loading 3D...'}
             </div>
           }
         >
-          <AwardsSculpture3D />
+          <AwardsSculpture3D lang={lang} />
         </Suspense>
       ) : (
         <div className="w-full h-[320px] flex items-center justify-center text-sm font-mono-tech text-white/40">
-          3D Ready
+          3D
         </div>
       )}
     </div>

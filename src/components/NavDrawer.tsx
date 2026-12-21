@@ -13,11 +13,11 @@ export function NavDrawer({ open, lang, onClose, onToggleLang, onNavigate }: Nav
   if (!open) return null;
 
   const links = [
-    { href: '#work', index: '01', ar: 'WORK · المشاريع', en: 'WORK' },
-    { href: '#about', index: '02', ar: 'ABOUT · 3D & نبذة', en: 'ABOUT' },
-    { href: '#expertise', index: '03', ar: 'SERVICES · الخدمات', en: 'SERVICES' },
-    { href: '#pricing', index: '04', ar: 'PRICING · الباقات', en: 'PRICING' },
-    { href: '#contact', index: '05', ar: 'CONTACT · تواصل', en: 'CONTACT' },
+    { href: '#work', index: '01', ar: 'الأعمال', en: 'WORK' },
+    { href: '#about', index: '02', ar: 'نبذة', en: 'ABOUT' },
+    { href: '#expertise', index: '03', ar: 'الخدمات', en: 'SERVICES' },
+    { href: '#pricing', index: '04', ar: 'الأسعار', en: 'PRICING' },
+    { href: '#contact', index: '05', ar: 'تواصل', en: 'CONTACT' },
   ];
 
   return (

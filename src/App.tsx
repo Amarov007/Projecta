@@ -28,6 +28,11 @@ import { ProjectModal } from './components/ProjectModal';
 import { NavDrawer } from './components/NavDrawer';
 import type { PreviewMode } from './components/LiveDevicePreview';
 
+const NAV_AR: Record<string, string> = {
+  '#work': 'الأعمال', '#about': 'نبذة', '#expertise': 'الخدمات', '#pricing': 'الأسعار', '#contact': 'تواصل',
+};
+const FILTER_AR = { all: 'الكل', webapp: 'تطبيقات', commerce: 'متاجر', portfolio: 'بورتفوليو', portal: 'بوابات' };
+
 export default function App() {
   const [lang, setLang] = useState<Lang>('ar');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -166,6 +171,11 @@ export default function App() {
     scrollToSection('#contact');
   };
 
+  const briefUrl = () =>
+    `${ASSETS.telegramUrl}?text=${encodeURIComponent(
+      [formData.name, formData.email, formData.budget, formData.message].filter(Boolean).join('\n'),
+    )}`;
+
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
@@ -176,7 +186,12 @@ export default function App() {
       );
       return;
     }
+    if (!/^\S+@\S+\.\S+$/.test(formData.email.trim())) {
+      setFormError(lang === 'ar' ? 'اكتب بريداً إلكترونياً صحيحاً.' : 'Enter a valid email address.');
+      return;
+    }
     setFormError(null);
+    window.open(briefUrl(), '_blank', 'noopener,noreferrer');
     setFormSubmitted(true);
   };
 
@@ -221,7 +236,7 @@ export default function App() {
                       : 'hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  {lang === 'ar' ? NAV_AR[link.href] : link.label}
                 </a>
               );
             })}
@@ -242,7 +257,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center h-10 px-5 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] active:scale-[0.96] text-[#0D0D0D] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
             >
-              Start a Project
+              {lang === 'ar' ? 'ابدأ مشروعك' : 'Start a project'}
             </a>
             <button
               type="button"
@@ -263,9 +278,6 @@ export default function App() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center justify-between gap-3 sm:justify-start">
-                <span className="text-sm font-mono-tech text-[#52524E]">
-                  WORDPRESS · WEB STUDIO
-                </span>
                 <button
                   type="button"
                   onClick={toggleLang}
@@ -290,8 +302,8 @@ export default function App() {
 
               <p className="text-base sm:text-lg text-[#52524E] max-w-xl leading-relaxed">
                 {lang === 'ar'
-                  ? 'تصميم وتطوير مواقع WordPress ومتاجر إلكترونية وتطبيقات ويب جاهزة للرفع على GitHub و Vercel.'
-                  : 'WordPress sites, online stores, and web apps ready for GitHub and Vercel.'}
+                  ? 'أصمّم وأطوّر مواقع ووردبريس ومتاجر إلكترونية وتطبيقات ويب تعمل بسلاسة على الهاتف والحاسوب.'
+                  : 'I design and build WordPress sites, online stores and web apps that work well on phones and desktops.'}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -304,7 +316,7 @@ export default function App() {
                   className="h-12 px-7 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] active:scale-[0.97] text-[#0D0D0D] font-display font-bold text-sm sm:text-base inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <DirArrow className="w-5 h-5" />
-                  <span>Explore Work</span>
+                  <span>{lang === 'ar' ? 'شاهد الأعمال' : 'See the work'}</span>
                 </a>
                 <a
                   href={ASSETS.telegramUrl}
@@ -340,7 +352,6 @@ export default function App() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
                   <div>
-                    <div className="text-sm font-mono-tech text-[#3DFF90]">PORTFOLIO ARCHIVE</div>
                     <p className="font-display font-black text-xl sm:text-2xl text-white">
                       {lang === 'ar' ? 'طوّر بواسطة AMAROV007' : 'Developed by AMAROV007'}
                     </p>
@@ -364,20 +375,19 @@ export default function App() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
               <div className="space-y-2">
-                <span className="text-sm font-mono-tech text-[#3DFF90]">SELECTED WORK</span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl tracking-tight text-white">
-                  {lang === 'ar' ? 'المواقع والمشاريع' : 'Deployed Websites'}
+                  {lang === 'ar' ? 'المواقع والمشاريع' : 'Live websites'}
                 </h2>
               </div>
 
               <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
                 {(
                   [
-                    { key: 'all', label: 'ALL' },
-                    { key: 'webapp', label: 'WEB APPS' },
-                    { key: 'commerce', label: 'STORES' },
-                    { key: 'portfolio', label: 'PORTFOLIOS' },
-                    { key: 'portal', label: 'PORTALS' },
+                    { key: 'all', label: 'All' },
+                    { key: 'webapp', label: 'Web apps' },
+                    { key: 'commerce', label: 'Stores' },
+                    { key: 'portfolio', label: 'Portfolios' },
+                    { key: 'portal', label: 'Portals' },
                   ] as const
                 ).map((item) => {
                   const active = activeFilter === item.key;
@@ -394,7 +404,7 @@ export default function App() {
                           : 'bg-white/[0.06] text-white/75 border border-white/10 hover:text-white hover:border-white/30'
                       }`}
                     >
-                      {item.label}
+                      {lang === 'ar' ? FILTER_AR[item.key] : item.label}
                     </button>
                   );
                 })}
@@ -465,25 +475,21 @@ export default function App() {
         <section id="about" className="bg-[#F6F6F4] py-14 sm:py-20">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4">
-              <div className="relative aspect-[4/5] max-h-[420px] w-full rounded-[24px] overflow-hidden bg-[#0D0D0D] border border-[#0D0D0D]/15">
+              <div className="w-full max-w-[320px] mx-auto aspect-square rounded-full overflow-hidden bg-[#0D0D0D] border-4 border-[#3DFF90]">
                 <img
                   src={ASSETS.profileStudio}
-                  alt="AMAROV007 studio profile portrait"
+                  alt="AMAROV007"
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-5 inset-x-5 flex items-center justify-between text-sm text-white">
-                  <span className="font-display font-bold">AMAROV007</span>
-                  <span className="text-[#3DFF90] font-mono-tech">Web Developer</span>
-                </div>
               </div>
+              <p className="mt-4 text-center font-display font-bold">
+                AMAROV007 · {lang === 'ar' ? 'مطوّر ويب' : 'Web developer'}
+              </p>
             </div>
 
             <div className="lg:col-span-4 space-y-5">
-              <span className="text-sm font-mono-tech text-[#52524E]">ABOUT AMAROV007</span>
               <h2 className="font-display font-black text-3xl sm:text-4xl tracking-tight leading-tight text-[#0D0D0D]">
                 {lang === 'ar'
                   ? 'تنفيذ عملي، سرعة عالية، وهوية واضحة.'
@@ -518,10 +524,10 @@ export default function App() {
 
             <div className="lg:col-span-4 rounded-[24px] bg-[#0D0D0D] border border-white/10 p-5">
               <div className="flex items-center justify-between text-sm font-mono-tech text-white/70 mb-2">
-                <span>Interactive 3D</span>
-                <span className="text-[#3DFF90]">Drag to rotate</span>
+                <span>{lang === 'ar' ? 'مجسّم تفاعلي' : 'Interactive 3D'}</span>
+                <span className="text-[#3DFF90]">{lang === 'ar' ? 'اسحب للتدوير' : 'Drag to rotate'}</span>
               </div>
-              <LazySculpture3D />
+              <LazySculpture3D lang={lang} />
             </div>
           </div>
         </section>
@@ -531,7 +537,6 @@ export default function App() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="text-sm font-mono-tech text-[#52524E]">SERVICES</span>
                 <h2 className="font-display font-black text-3xl sm:text-4xl tracking-tight text-[#0D0D0D] mt-1">
                   {lang === 'ar' ? 'الخدمات' : 'Services'}
                 </h2>
@@ -565,14 +570,13 @@ export default function App() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="text-sm font-mono-tech text-[#52524E]">PRICING · USD</span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl tracking-tight text-[#0D0D0D] mt-1">
                   {lang === 'ar' ? 'الباقات والأسعار' : 'Pricing Plans'}
                 </h2>
               </div>
               <p className="text-sm text-[#52524E]">
                 {lang === 'ar'
-                  ? 'الأسعار Starting from وتعتمد التكلفة النهائية على نطاق المشروع.'
+                  ? 'الأسعار تبدأ من المبلغ المذكور، وتعتمد التكلفة النهائية على نطاق المشروع.'
                   : 'Starting from prices in USD. Final cost depends on project scope.'}
               </p>
             </div>
@@ -605,7 +609,7 @@ export default function App() {
 
                       <div>
                         <div className={`text-sm font-mono-tech ${isSelected ? 'text-white/60' : 'text-[#52524E]'}`}>
-                          Starting from
+                          {lang === 'ar' ? 'يبدأ من' : 'Starting from'}
                         </div>
                         <div className="font-display font-black text-4xl sm:text-5xl tracking-tight tabular-nums mt-0.5">
                           {plan.price}
@@ -653,7 +657,7 @@ export default function App() {
                             : 'border-[#0D0D0D]/15 text-[#52524E] hover:border-[#0D0D0D] hover:text-[#0D0D0D]'
                         }`}
                       >
-                        {lang === 'ar' ? 'Use in Form' : 'Pre-fill Form'}
+                        {lang === 'ar' ? 'أضفها للنموذج' : 'Add to the form'}
                       </button>
                     </div>
                   </div>
@@ -668,7 +672,6 @@ export default function App() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <span className="text-sm font-mono-tech text-[#52524E]">CONTACT &amp; FAQ</span>
                 <h2 className="font-display font-black text-3xl sm:text-4xl tracking-tight text-[#0D0D0D] mt-1">
                   {lang === 'ar' ? 'ابدأ مشروعك' : 'Start a Project'}
                 </h2>
@@ -730,11 +733,11 @@ export default function App() {
                     <Check className="w-5 h-5" />
                   </div>
                   <h3 className="font-display font-bold text-2xl">
-                    {lang === 'ar' ? 'تم استلام تفاصيلك.' : 'Brief received.'}
+                    {lang === 'ar' ? 'بقيت خطوة: اضغط «إرسال» داخل تيليجرام.' : 'One more step: press Send in Telegram.'}
                   </h3>
                   <div className="flex flex-wrap gap-3">
-                    <a href={ASSETS.telegramUrl} target="_blank" rel="noopener noreferrer" className="h-11 px-6 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] text-[#0D0D0D] font-semibold text-sm inline-flex items-center gap-2">
-                      <span>Telegram</span>
+                    <a href={briefUrl()} target="_blank" rel="noopener noreferrer" className="h-11 px-6 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] text-[#0D0D0D] font-semibold text-sm inline-flex items-center gap-2">
+                      <span>{lang === 'ar' ? 'افتح تيليجرام' : 'Open Telegram'}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                     <button
@@ -745,18 +748,18 @@ export default function App() {
                       }}
                       className="h-11 px-6 rounded-full border border-white/25 hover:border-[#3DFF90] text-sm font-medium cursor-pointer"
                     >
-                      Send Another
+                      {lang === 'ar' ? 'رسالة جديدة' : 'Write another'}
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleContactSubmit} noValidate className="rounded-[24px] bg-[#F6F6F4] border border-[#E2E2DC] p-6 sm:p-8 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder={lang === 'ar' ? 'الاسم الكامل' : 'Your name'} className="h-12 w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] px-4 text-sm sm:text-base outline-none" />
-                    <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder={lang === 'ar' ? 'البريد الإلكتروني' : 'Your email'} className="h-12 w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] px-4 text-sm sm:text-base outline-none" />
+                    <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} aria-label={lang === 'ar' ? 'الاسم الكامل' : 'Your name'} placeholder={lang === 'ar' ? 'الاسم الكامل' : 'Your name'} className="h-12 w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] px-4 text-sm sm:text-base outline-none" />
+                    <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} aria-label={lang === 'ar' ? 'البريد الإلكتروني' : 'Your email'} placeholder={lang === 'ar' ? 'البريد الإلكتروني' : 'Your email'} className="h-12 w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] px-4 text-sm sm:text-base outline-none" />
                   </div>
-                  <input type="text" value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })} placeholder={lang === 'ar' ? 'الباقة أو الميزانية (USD)' : 'Plan / Budget (USD)'} className="h-12 w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] px-4 text-sm sm:text-base outline-none" />
-                  <textarea rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder={lang === 'ar' ? 'تفاصيل المشروع...' : 'Project details...'} className="w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] p-4 text-sm sm:text-base outline-none resize-none" />
+                  <input type="text" value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })} aria-label={lang === 'ar' ? 'الباقة أو الميزانية (USD)' : 'Plan / Budget (USD)'} placeholder={lang === 'ar' ? 'الباقة أو الميزانية (USD)' : 'Plan / Budget (USD)'} className="h-12 w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] px-4 text-sm sm:text-base outline-none" />
+                  <textarea rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} aria-label={lang === 'ar' ? 'تفاصيل المشروع...' : 'Project details...'} placeholder={lang === 'ar' ? 'تفاصيل المشروع...' : 'Project details...'} className="w-full rounded-[16px] bg-white border border-[#E2E2DC] focus:border-[#0D0D0D] p-4 text-sm sm:text-base outline-none resize-none" />
                   {formError && (
                     <p className="text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-[16px] px-4 py-3">
                       {formError}
@@ -764,7 +767,7 @@ export default function App() {
                   )}
                   <button type="submit" className="w-full h-12 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] active:scale-[0.98] text-[#0D0D0D] font-display font-bold text-base inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
                     <Send className="w-4 h-4" />
-                    <span>{lang === 'ar' ? 'Send Brief · إرسال' : 'Send Brief'}</span>
+                    <span>{lang === 'ar' ? 'إرسال عبر تيليجرام' : 'Send via Telegram'}</span>
                   </button>
                 </form>
               )}
@@ -819,7 +822,7 @@ export default function App() {
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
-              <span className="truncate max-w-full">{tab.label}</span>
+              <span className="truncate max-w-full">{lang === 'ar' ? NAV_AR[tab.href] : tab.label}</span>
             </button>
           );
         })}

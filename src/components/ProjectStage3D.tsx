@@ -74,7 +74,7 @@ export function ProjectStage3D({
             className="h-10 px-4 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] active:scale-[0.96] text-[#0D0D0D] font-semibold text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Maximize2 className="w-4 h-4" />
-            <span>Preview</span>
+            <span>{lang === 'ar' ? 'معاينة' : 'Preview'}</span>
           </button>
 
           <a
@@ -83,7 +83,7 @@ export function ProjectStage3D({
             rel="noopener noreferrer"
             className="h-10 px-4 rounded-full border border-white/20 hover:border-[#3DFF90] hover:text-[#3DFF90] active:scale-[0.96] text-white font-medium text-sm inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <span>Open</span>
+            <span>{lang === 'ar' ? 'فتح' : 'Open'}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
